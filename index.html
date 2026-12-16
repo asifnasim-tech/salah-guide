@@ -2,7 +2,12 @@
 <html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0D3B2E" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Salah Guide" />
   <title>SALAH — A Complete Guide to Prayer | Free Online Edition by Md Asif Nasim</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -115,9 +120,14 @@
     .custom-scroll::-webkit-scrollbar { width: 6px; }
     .custom-scroll::-webkit-scrollbar-track { background: #F3EDE0; }
     .custom-scroll::-webkit-scrollbar-thumb { background: #C5A76B; border-radius: 9999px; }
+    /* Mobile App-Like Polish */
+    .safe-pb { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+    @media (max-width: 767px) {
+      body { padding-bottom: 4.5rem; }
+    }
     /* Print Clean Mode */
     @media print {
-      header, footer, #reader-sidebar, #reader-toolbar, #reader-bottom-nav, #toast-banner, #mobile-drawer {
+      header, footer, #reader-sidebar, #reader-toolbar, #reader-bottom-nav, #toast-banner, #mobile-drawer, #mobile-bottom-nav, #toc-backdrop {
         display: none !important;
       }
       body { background: #ffffff !important; }
@@ -157,7 +167,7 @@
           <i data-lucide="compass" class="w-4 h-4"></i> Companion Tools
         </button>
         <button type="button" data-nav="share" class="nav-btn px-3.5 py-1.5 rounded-lg text-sm font-medium transition flex items-center gap-1.5">
-          <i data-lucide="download" class="w-4 h-4"></i> Free PDF &amp; Share
+          <i data-lucide="smartphone" class="w-4 h-4"></i> Mobile App &amp; Share
         </button>
       </nav>
 
@@ -185,7 +195,7 @@
         <i data-lucide="compass" class="w-4 h-4"></i> Companion Tools &amp; Trackers
       </button>
       <button type="button" data-nav="share" class="nav-btn-mobile w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2">
-        <i data-lucide="download" class="w-4 h-4"></i> Free PDF &amp; Share
+        <i data-lucide="smartphone" class="w-4 h-4"></i> Mobile App &amp; Share
       </button>
     </div>
   </header>
@@ -198,9 +208,15 @@
       <div class="relative overflow-hidden border-b border-gold/25 bg-gradient-to-b from-cream/65 via-parchment to-parchment">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 lg:py-16 grid lg:grid-cols-12 gap-10 items-center">
           <div class="lg:col-span-7 space-y-5">
-            <div class="inline-flex flex-wrap items-center gap-2 px-3 py-1 rounded-full bg-emeraldDeep/10 border border-emeraldDeep/20 text-emeraldDeep text-xs font-semibold tracking-wide">
-              <span class="w-2 h-2 rounded-full bg-emeraldMid"></span>
-              100% Free Public Online Resource • 8 Parts • 25 Chapters • 87 Pages
+            <div class="flex flex-wrap items-center gap-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emeraldDeep/10 border border-emeraldDeep/20 text-emeraldDeep text-xs font-semibold tracking-wide">
+                <span class="w-2 h-2 rounded-full bg-emeraldMid"></span>
+                100% Free Public Guide • 8 Parts • 25 Chapters
+              </div>
+              <button type="button" id="hero-app-pill" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gold/15 border border-gold/40 text-emeraldDeep text-xs font-semibold hover:bg-gold/25 transition">
+                <i data-lucide="smartphone" class="w-3.5 h-3.5 text-gold"></i>
+                Mobile App Available
+              </button>
             </div>
             <h1 class="font-display text-3xl sm:text-5xl font-bold text-emeraldDeep tracking-tight leading-tight">
               SALAH
@@ -232,9 +248,9 @@
                 <i data-lucide="compass" class="w-4 h-4 text-gold"></i>
                 Open Companion Tools
               </button>
-              <button type="button" id="hero-open-share" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-emeraldDeep font-medium text-sm hover:bg-cream/80 transition">
-                <i data-lucide="download" class="w-4 h-4 text-gold"></i>
-                Free PDF
+              <button type="button" id="hero-open-share" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-gold/15 text-emeraldDeep font-semibold text-sm border border-gold/40 hover:bg-gold/25 transition">
+                <i data-lucide="smartphone" class="w-4 h-4 text-gold"></i>
+                Download Mobile App
               </button>
             </div>
           </div>
@@ -267,6 +283,32 @@
             “For every Muslim who wants to learn, improve, and establish their Salah with greater understanding, sincerity, and connection to Allah. May this humble work be beneficial, accepted, and a means of drawing hearts closer to the worship of Allah.”
           </p>
           <div class="arabic-text text-2xl text-gold font-bold mt-2">آمِين</div>
+        </div>
+      </div>
+
+      <!-- Home Mobile App Highlight Banner -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-8">
+        <div class="rounded-2xl bg-emeraldDeep text-parchment p-5 sm:p-7 border border-gold/40 shadow-md flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+          <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-gold/20 border border-gold/40 text-goldLight flex items-center justify-center shrink-0">
+              <i data-lucide="smartphone" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <div class="inline-flex items-center gap-1.5 text-[11px] font-display uppercase tracking-widest text-goldLight font-semibold">
+                Carry the Complete Guide Everywhere
+              </div>
+              <h2 class="font-display text-lg sm:text-xl font-bold text-parchment mt-0.5">SALAH Guide Mobile App — Free for Android &amp; All Phones</h2>
+              <p class="text-xs sm:text-sm text-parchment/80 mt-1 max-w-2xl leading-relaxed">
+                Read all 25 chapters, check prayer postures, and track your daily Salah &amp; Qaḍāʾ comfortably on mobile. Download the Android app or install directly to your home screen.
+              </p>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 shrink-0 w-full md:w-auto">
+            <button type="button" id="home-banner-app-btn" class="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-gold text-emeraldDeep font-bold text-sm hover:bg-goldLight transition shadow">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              Get Mobile App
+            </button>
+          </div>
         </div>
       </div>
 
@@ -324,8 +366,10 @@
         </div>
 
         <div class="grid lg:grid-cols-12 gap-6 items-start">
-          <!-- Left TOC Sidebar -->
-          <aside id="reader-sidebar" class="hidden lg:block lg:col-span-4 xl:col-span-3 bg-white rounded-2xl border border-gold/30 shadow-sm lg:sticky lg:top-20 overflow-hidden">
+          <!-- Mobile TOC Backdrop -->
+          <div id="toc-backdrop" class="hidden fixed inset-0 z-40 bg-emeraldDeep/50 backdrop-blur-xs lg:hidden"></div>
+          <!-- Left TOC Sidebar (Slide-over on mobile, sticky rail on desktop) -->
+          <aside id="reader-sidebar" class="hidden fixed inset-y-0 left-0 z-50 w-[86vw] max-w-sm lg:static lg:z-auto lg:w-auto lg:max-w-none lg:block lg:col-span-4 xl:col-span-3 bg-white lg:rounded-2xl border-r lg:border border-gold/30 shadow-2xl lg:shadow-sm lg:sticky lg:top-20 overflow-hidden flex flex-col">
             <div class="p-4 bg-emeraldDeep text-parchment flex items-center justify-between">
               <div>
                 <div class="font-display text-sm font-bold tracking-wider">TABLE OF CONTENTS</div>
@@ -516,58 +560,88 @@
       </div>
     </section>
 
-    <!-- ==================== VIEW 4: FREE PDF & SHARE ==================== -->
+    <!-- ==================== VIEW 4: MOBILE APP & SHARE ==================== -->
     <section id="view-share" class="view-section hidden">
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-8">
         <div class="text-center max-w-2xl mx-auto">
-          <div class="gold-divider text-xs font-display tracking-[0.2em] uppercase text-gold font-semibold mb-2">Open-Access Educational Edition</div>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-emeraldDeep">Free Public Resource &amp; PDF Download</h2>
-          <p class="text-sm text-muted mt-2">This entire guide is offered freely for personal study, family learning, and community benefit.</p>
+          <div class="gold-divider text-xs font-display tracking-[0.2em] uppercase text-gold font-semibold mb-2">Free Mobile App &amp; Open Access</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-emeraldDeep">Download Mobile App &amp; Share</h2>
+          <p class="text-sm text-muted mt-2">Access all 25 chapters and companion tools seamlessly on Android, iPhone, tablet, or desktop—100% free for everyone.</p>
         </div>
 
         <div class="grid md:grid-cols-2 gap-6">
-          <!-- Free PDF Download Card -->
-          <div class="bg-white rounded-2xl border border-gold/35 p-6 shadow-sm flex flex-col justify-between space-y-5">
+          <!-- Download Android App Card -->
+          <div class="bg-white rounded-2xl border-2 border-emeraldDeep/25 p-6 shadow-sm flex flex-col justify-between space-y-5">
             <div class="space-y-3">
-              <div class="w-11 h-11 rounded-xl bg-emeraldDeep text-goldLight flex items-center justify-center">
-                <i data-lucide="file-text" class="w-5 h-5"></i>
+              <div class="flex items-center justify-between gap-2">
+                <div class="w-12 h-12 rounded-xl bg-emeraldDeep text-goldLight flex items-center justify-center">
+                  <i data-lucide="smartphone" class="w-6 h-6"></i>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-quranBg text-emeraldDeep text-[11px] font-bold border border-emeraldDeep/20">Android App (APK)</span>
               </div>
-              <h3 class="font-display text-xl font-bold text-emeraldDeep">Full 87-Page Illustrated PDF</h3>
+              <h3 class="font-display text-xl font-bold text-emeraldDeep">Download SALAH Guide Mobile App</h3>
               <p class="text-sm text-muted leading-relaxed">
-                Download the complete printable handbook containing all 8 Parts, 25 Chapters, visual diagrams, and printable weekly/monthly Salah trackers.
+                Install the dedicated Android mobile app for quick pocket access to all 25 chapters, vocalized Arabic supplications, and daily prayer trackers.
               </p>
+              <div class="rounded-xl bg-parchment border border-gold/25 p-3 text-xs text-muted space-y-1">
+                <div class="font-semibold text-emeraldDeep">Quick Install Steps (Android):</div>
+                <div>1. Tap <strong>Download Android App</strong> below.</div>
+                <div>2. Open the downloaded file and allow installation if prompted.</div>
+                <div>3. Launch <strong>SALAH Guide</strong> directly from your home screen.</div>
+              </div>
             </div>
             <div class="space-y-2.5">
-              <a href="https://asifnasim-tech.github.io/salah-guide/SALAH-A-Complete-Guide-to-Prayer.pdf" target="_blank" rel="noopener noreferrer" download class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-emeraldDeep text-parchment font-semibold text-sm hover:bg-emeraldMid transition">
+              <a href="https://asifnasim-tech.github.io/salah-guide/salah-guide-app.apk" download class="w-full inline-flex items-center justify-center gap-2 px-5 py-3.5 rounded-xl bg-emeraldDeep text-parchment font-semibold text-sm hover:bg-emeraldMid shadow-sm transition">
                 <i data-lucide="download" class="w-4 h-4 text-goldLight"></i>
-                Download Free PDF Handbook
+                Download Mobile App (APK)
               </a>
               <p class="text-[11px] text-muted text-center">
-                Filename for repository root: <code>SALAH-A-Complete-Guide-to-Prayer.pdf</code>
+                Repository upload filename: <code class="px-1.5 py-0.5 rounded bg-cream text-emeraldDeep">salah-guide-app.apk</code>
               </p>
             </div>
           </div>
 
-          <!-- Share Public Website Card -->
-          <div class="bg-white rounded-2xl border border-gold/35 p-6 shadow-sm flex flex-col justify-between space-y-5">
-            <div class="space-y-3">
-              <div class="w-11 h-11 rounded-xl bg-cream text-emeraldDeep border border-gold/35 flex items-center justify-center">
-                <i data-lucide="share-2" class="w-5 h-5 text-gold"></i>
+          <!-- Add to Home Screen (iPhone / All Devices) + Share Card -->
+          <div class="flex flex-col gap-6">
+            <div class="bg-white rounded-2xl border border-gold/35 p-6 shadow-sm space-y-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-cream text-emeraldDeep border border-gold/35 flex items-center justify-center shrink-0">
+                  <i data-lucide="tablet-smartphone" class="w-5 h-5 text-gold"></i>
+                </div>
+                <div>
+                  <h3 class="font-display text-base font-bold text-emeraldDeep">Install on iPhone &amp; Any Device</h3>
+                  <p class="text-xs text-muted">Works like a native app via your browser</p>
+                </div>
               </div>
-              <h3 class="font-display text-xl font-bold text-emeraldDeep">Share With Family &amp; Friends</h3>
-              <p class="text-sm text-muted leading-relaxed">
-                Share this free online edition so anyone can learn Salah step by step from their phone, tablet, or computer—no sign-up or payment required.
-              </p>
+              <div class="grid sm:grid-cols-2 gap-3 text-xs text-muted pt-1">
+                <div class="p-3 rounded-xl bg-parchment/80 border border-gold/20">
+                  <div class="font-bold text-emeraldDeep mb-1">iPhone / iPad (Safari)</div>
+                  Tap the <strong>Share</strong> icon, then choose <strong>Add to Home Screen</strong>.
+                </div>
+                <div class="p-3 rounded-xl bg-parchment/80 border border-gold/20">
+                  <div class="font-bold text-emeraldDeep mb-1">Android (Chrome)</div>
+                  Tap the <strong>⋮ Menu</strong> button, then tap <strong>Install app</strong> or <strong>Add to Home screen</strong>.
+                </div>
+              </div>
             </div>
-            <div class="space-y-2.5">
-              <button type="button" id="copy-site-url-btn" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-cream text-emeraldDeep font-semibold text-sm border border-gold/40 hover:bg-gold/15 transition">
-                <i data-lucide="copy" class="w-4 h-4 text-gold"></i>
-                Copy Website Link
-              </button>
-              <a href="https://wa.me/?text=Read%20SALAH%20%E2%80%94%20A%20Complete%20Guide%20to%20Prayer%20(Free%20Online%20Edition%20by%20Md%20Asif%20Nasim):%20https://asifnasim-tech.github.io/salah-guide/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emeraldMid/10 text-emeraldDeep font-semibold text-sm hover:bg-emeraldMid/20 transition">
-                <i data-lucide="message-circle" class="w-4 h-4"></i>
-                Share via WhatsApp
-              </a>
+
+            <div class="bg-white rounded-2xl border border-gold/35 p-6 shadow-sm flex-1 flex flex-col justify-between space-y-4">
+              <div class="space-y-1.5">
+                <h3 class="font-display text-lg font-bold text-emeraldDeep">Share With Family &amp; Friends</h3>
+                <p class="text-xs sm:text-sm text-muted leading-relaxed">
+                  Share this free public guide so anyone can learn Salah step by step on any device.
+                </p>
+              </div>
+              <div class="space-y-2.5">
+                <button type="button" id="copy-site-url-btn" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-cream text-emeraldDeep font-semibold text-sm border border-gold/40 hover:bg-gold/15 transition">
+                  <i data-lucide="copy" class="w-4 h-4 text-gold"></i>
+                  Copy Website Link
+                </button>
+                <a href="https://wa.me/?text=Read%20SALAH%20%E2%80%94%20A%20Complete%20Guide%20to%20Prayer%20(Free%20Online%20Guide%20%26%20Mobile%20App%20by%20Md%20Asif%20Nasim):%20https://asifnasim-tech.github.io/salah-guide/" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emeraldMid/10 text-emeraldDeep font-semibold text-sm hover:bg-emeraldMid/20 transition">
+                  <i data-lucide="message-circle" class="w-4 h-4"></i>
+                  Share via WhatsApp
+                </a>
+              </div>
             </div>
           </div>
         </div>
@@ -601,10 +675,32 @@
         <button type="button" data-nav="home" class="hover:text-goldLight transition">Home</button>
         <button type="button" data-nav="read" class="hover:text-goldLight transition">Read Book</button>
         <button type="button" data-nav="tools" class="hover:text-goldLight transition">Tools</button>
-        <button type="button" data-nav="share" class="hover:text-goldLight transition">Free PDF</button>
+        <button type="button" data-nav="share" class="hover:text-goldLight transition">Mobile App</button>
       </div>
     </div>
   </footer>
+
+  <!-- Mobile Bottom App Tab Bar (Visible on Phones) -->
+  <nav id="mobile-bottom-nav" class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-parchment/95 backdrop-blur border-t border-gold/30 safe-pb shadow-[0_-4px_16px_rgba(13,59,46,0.08)]" aria-label="Mobile Navigation">
+    <div class="grid grid-cols-4 h-16">
+      <button type="button" data-nav="home" class="nav-btn-bottom flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span>Home</span>
+      </button>
+      <button type="button" data-nav="read" class="nav-btn-bottom flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition">
+        <i data-lucide="book-open" class="w-5 h-5"></i>
+        <span>Read</span>
+      </button>
+      <button type="button" data-nav="tools" class="nav-btn-bottom flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition">
+        <i data-lucide="compass" class="w-5 h-5"></i>
+        <span>Tools</span>
+      </button>
+      <button type="button" data-nav="share" class="nav-btn-bottom flex flex-col items-center justify-center gap-1 text-[11px] font-medium transition">
+        <i data-lucide="smartphone" class="w-5 h-5"></i>
+        <span>App</span>
+      </button>
+    </div>
+  </nav>
 
   <script>
     // ==================== GROUNDED BOOK DATA ====================
@@ -774,6 +870,11 @@
         btn.className = 'nav-btn-mobile w-full text-left px-3.5 py-2.5 rounded-lg text-sm font-medium flex items-center gap-2 ' +
           (isActive ? 'bg-emeraldDeep text-parchment' : 'text-emeraldDeep hover:bg-cream');
       });
+      document.querySelectorAll('.nav-btn-bottom').forEach(btn => {
+        const isActive = btn.getAttribute('data-nav') === viewName;
+        btn.className = 'nav-btn-bottom flex flex-col items-center justify-center gap-1 text-[11px] transition ' +
+          (isActive ? 'text-emeraldDeep font-bold bg-cream/70 border-t-2 border-emeraldDeep' : 'text-muted hover:text-emeraldDeep');
+      });
 
       const drawer = document.getElementById('mobile-drawer');
       if (drawer) drawer.classList.add('hidden');
@@ -801,8 +902,10 @@
       saveState();
       switchView('read', true);
       const sidebar = document.getElementById('reader-sidebar');
+      const backdrop = document.getElementById('toc-backdrop');
       if (sidebar && window.innerWidth < 1024) {
         sidebar.classList.add('hidden');
+        if (backdrop) backdrop.classList.add('hidden');
       }
     }
 
@@ -1355,6 +1458,8 @@
       document.getElementById('hero-start-reading')?.addEventListener('click', () => switchView('read'));
       document.getElementById('hero-open-tools')?.addEventListener('click', () => switchView('tools'));
       document.getElementById('hero-open-share')?.addEventListener('click', () => switchView('share'));
+      document.getElementById('hero-app-pill')?.addEventListener('click', () => switchView('share'));
+      document.getElementById('home-banner-app-btn')?.addEventListener('click', () => switchView('share'));
 
       // 3D Book Cover Flip
       const bookCard = document.getElementById('hero-book-card');
@@ -1368,13 +1473,18 @@
         document.getElementById(id)?.addEventListener('change', renderDemoExplorer);
       });
 
-      // Reader Controls
-      document.getElementById('open-toc-mobile')?.addEventListener('click', () => {
-        document.getElementById('reader-sidebar')?.classList.toggle('hidden');
-      });
-      document.getElementById('close-toc-mobile')?.addEventListener('click', () => {
-        document.getElementById('reader-sidebar')?.classList.add('hidden');
-      });
+      // Reader Controls (Mobile Slide-Over Drawer + Backdrop)
+      const toggleMobileToc = (open) => {
+        const sb = document.getElementById('reader-sidebar');
+        const bd = document.getElementById('toc-backdrop');
+        if (!sb) return;
+        const show = typeof open === 'boolean' ? open : sb.classList.contains('hidden');
+        sb.classList.toggle('hidden', !show);
+        if (bd) bd.classList.toggle('hidden', !show);
+      };
+      document.getElementById('open-toc-mobile')?.addEventListener('click', () => toggleMobileToc(true));
+      document.getElementById('close-toc-mobile')?.addEventListener('click', () => toggleMobileToc(false));
+      document.getElementById('toc-backdrop')?.addEventListener('click', () => toggleMobileToc(false));
       document.getElementById('chapter-search-input')?.addEventListener('input', renderTOC);
       document.getElementById('clear-search-btn')?.addEventListener('click', () => {
         const inp = document.getElementById('chapter-search-input');
