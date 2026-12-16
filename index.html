@@ -447,19 +447,152 @@
 
     <!-- ==================== VIEW 3: COMPANION TOOLS ==================== -->
     <section id="view-tools" class="view-section hidden">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 sm:py-10 space-y-7">
         <div class="text-center max-w-2xl mx-auto">
-          <div class="gold-divider text-xs font-display tracking-[0.2em] uppercase text-gold font-semibold mb-2">Interactive Practice Suite</div>
-          <h2 class="font-display text-2xl sm:text-3xl font-bold text-emeraldDeep">Daily Salah Companion Tools</h2>
-          <p class="text-sm text-muted mt-2">Built directly from Chapters 2, 10, 15, 17, 18, 20 &amp; 25. Your checklists and trackers save automatically in your browser.</p>
+          <div class="gold-divider text-xs font-display tracking-[0.2em] uppercase text-gold font-semibold mb-2">Daily Worship Companion</div>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-emeraldDeep">Live Namaz Times &amp; Daily Trackers</h2>
+          <p class="text-sm text-muted mt-2">Auto-detects your location for today's Namaz times, syncs Islamic Midnight &amp; Tahajjud automatically, and saves your Daily Salah records date-wise on your device.</p>
         </div>
 
-        <!-- Tool 1: Five Daily Prayers & Rawatib Matrix -->
-        <div class="bg-white rounded-2xl border border-gold/30 p-5 sm:p-7 shadow-sm space-y-5">
+        <!-- Tool 1: Live Auto-Detected Location & All Namaz Times -->
+        <div class="bg-white rounded-2xl border-2 border-emeraldDeep/20 p-5 sm:p-6 shadow-sm space-y-5">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-gold/25 pb-4">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-quranBg text-emeraldDeep text-[11px] font-bold border border-emeraldDeep/20">
+                  <i data-lucide="map-pin" class="w-3 h-3"></i>
+                  <span id="pt-location-label">Detecting location...</span>
+                </span>
+                <span id="pt-hijri-date" class="text-xs font-semibold text-gold"></span>
+              </div>
+              <h3 class="font-display text-lg sm:text-xl font-bold text-emeraldDeep">1. Today's Namaz (Salah) Times</h3>
+              <p id="pt-status-msg" class="text-xs text-muted">Tap Auto-Detect Location or enter your city below for accurate daily timings.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" id="pt-autodetect-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emeraldDeep text-parchment text-xs font-semibold hover:bg-emeraldMid shadow-sm transition">
+                <i data-lucide="locate-fixed" class="w-3.5 h-3.5 text-goldLight"></i>
+                Auto-Detect Location
+              </button>
+              <div id="pt-next-badge" class="px-3.5 py-2 rounded-xl bg-hadithBg border border-gold/35 text-xs font-bold text-emeraldDeep">
+                Next: —
+              </div>
+            </div>
+          </div>
+
+          <!-- City Search + School & Method Controls -->
+          <div class="grid sm:grid-cols-12 gap-2.5 text-xs">
+            <div class="sm:col-span-5 flex gap-2">
+              <input type="text" id="pt-city-input" placeholder="City, Country (e.g. New Delhi, India)" class="flex-1 px-3 py-2 rounded-xl border border-gold/35 bg-parchment/70 focus:outline-none focus:ring-2 focus:ring-emeraldDeep/30" />
+              <button type="button" id="pt-city-btn" class="px-3.5 py-2 rounded-xl bg-cream text-emeraldDeep font-semibold border border-gold/35 hover:bg-gold/20 transition shrink-0">
+                Set City
+              </button>
+            </div>
+            <div class="sm:col-span-4">
+              <select id="pt-method-select" aria-label="Calculation method" class="w-full px-3 py-2 rounded-xl border border-gold/35 bg-parchment/70 text-ink focus:outline-none">
+                <option value="1">Karachi (India / South Asia)</option>
+                <option value="3">Muslim World League (MWL)</option>
+                <option value="2">ISNA (North America)</option>
+                <option value="4">Umm al-Qura (Makkah)</option>
+                <option value="5">Egyptian General Authority</option>
+              </select>
+            </div>
+            <div class="sm:col-span-3">
+              <select id="pt-school-select" aria-label="Asr juristic school" class="w-full px-3 py-2 rounded-xl border border-gold/35 bg-parchment/70 text-ink focus:outline-none">
+                <option value="1">ʿAsr: Ḥanafī (2 Mithl)</option>
+                <option value="0">ʿAsr: Standard (1 Mithl)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- 6 Prayer Time Cards -->
+          <div id="pt-cards-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+        </div>
+
+        <!-- Grid: Date-Wise Daily Salah Tracker + Night Calculator -->
+        <div class="grid lg:grid-cols-12 gap-6">
+          <!-- Tool 2: Date-Wise Daily Salah Tracker -->
+          <div class="lg:col-span-7 bg-white rounded-2xl border border-gold/30 p-5 sm:p-6 shadow-sm space-y-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h3 class="font-display text-lg font-bold text-emeraldDeep">2. Date-Wise Daily Salah Tracker</h3>
+                <p class="text-xs text-muted">Every day is saved automatically by date. Tap any day to view or edit.</p>
+              </div>
+              <span id="daily-streak-badge" class="px-3 py-1 rounded-full bg-quranBg text-emeraldDeep text-xs font-bold border border-emeraldDeep/20">0 / 5 Today</span>
+            </div>
+
+            <!-- Date Navigation Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-parchment border border-gold/25">
+              <div class="flex items-center gap-1.5">
+                <button type="button" id="daily-prev-day" class="p-2 rounded-lg bg-white border border-gold/30 text-emeraldDeep hover:bg-cream transition" aria-label="Previous day">
+                  <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <input type="date" id="daily-date-picker" class="px-3 py-1.5 rounded-lg border border-gold/30 bg-white text-xs font-semibold text-emeraldDeep focus:outline-none" />
+                <button type="button" id="daily-next-day" class="p-2 rounded-lg bg-white border border-gold/30 text-emeraldDeep hover:bg-cream transition" aria-label="Next day">
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" id="daily-today-btn" class="px-3 py-1.5 rounded-lg bg-emeraldDeep text-parchment text-xs font-semibold hover:bg-emeraldMid transition">Today</button>
+                <button type="button" id="reset-daily-btn" class="px-2.5 py-1.5 rounded-lg text-xs text-gold hover:underline font-medium">Clear Day</button>
+              </div>
+            </div>
+
+            <!-- 7-Day History Strip -->
+            <div class="space-y-1.5">
+              <div class="text-[11px] font-semibold text-muted uppercase tracking-wider">7-Day Saved Record</div>
+              <div id="daily-week-strip" class="grid grid-cols-7 gap-1.5"></div>
+            </div>
+
+            <!-- Daily Prayer Checkboxes -->
+            <div id="daily-tracker-list" class="space-y-2"></div>
+          </div>
+
+          <!-- Right Column: Night Calculator -->
+          <div class="lg:col-span-5 space-y-6">
+            <!-- Tool 3: Islamic Midnight & Last Third Calculator (Auto-synced!) -->
+            <div class="bg-white rounded-2xl border border-gold/30 p-5 shadow-sm space-y-4">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <h3 class="font-display text-base font-bold text-emeraldDeep">3. Midnight &amp; Tahajjud Calculator</h3>
+                  <p class="text-xs text-muted mt-0.5">Auto-filled from your location's Maghrib &amp; Fajr (or adjust manually).</p>
+                </div>
+                <span id="calc-sync-badge" class="hidden px-2 py-0.5 rounded-full bg-quranBg text-emeraldDeep text-[10px] font-bold">Auto-Synced</span>
+              </div>
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label for="calc-maghrib" class="block text-[11px] font-semibold text-emeraldDeep mb-1">Maghrib (Sunset)</label>
+                  <input type="time" id="calc-maghrib" value="18:00" class="w-full px-3 py-2 rounded-xl border border-gold/35 bg-parchment text-xs font-semibold focus:outline-none" />
+                </div>
+                <div>
+                  <label for="calc-fajr" class="block text-[11px] font-semibold text-emeraldDeep mb-1">Fajr (True Dawn)</label>
+                  <input type="time" id="calc-fajr" value="05:00" class="w-full px-3 py-2 rounded-xl border border-gold/35 bg-parchment text-xs font-semibold focus:outline-none" />
+                </div>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <div class="p-3 rounded-xl bg-cream/70 border border-gold/25 text-center">
+                  <div class="text-[10px] uppercase tracking-wider text-muted font-semibold">Night</div>
+                  <div id="calc-total-night" class="font-display text-base font-bold text-emeraldDeep mt-0.5">11h 00m</div>
+                </div>
+                <div class="p-3 rounded-xl bg-hadithBg border border-gold/35 text-center">
+                  <div class="text-[10px] uppercase tracking-wider text-muted font-semibold">Midnight</div>
+                  <div id="calc-midnight" class="font-display text-base font-bold text-emeraldDeep mt-0.5">11:30 PM</div>
+                </div>
+                <div class="p-3 rounded-xl bg-quranBg border border-emeraldDeep/20 text-center">
+                  <div class="text-[10px] uppercase tracking-wider text-muted font-semibold">Last Third</div>
+                  <div id="calc-last-third" class="font-display text-base font-bold text-emeraldDeep mt-0.5">1:20 AM</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Tool 4: Five Daily Prayers & Rawatib Matrix -->
+        <div class="bg-white rounded-2xl border border-gold/30 p-5 sm:p-6 shadow-sm space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h3 class="font-display text-lg font-bold text-emeraldDeep">1. Five Daily Prayers &amp; Rawātib Matrix</h3>
-              <p class="text-xs text-muted mt-0.5">Compare Resident (17 Farḍ + 12 Rawātib) vs. Traveller Qaṣr (11 Farḍ) configurations.</p>
+              <h3 class="font-display text-lg font-bold text-emeraldDeep">4. Five Daily Prayers &amp; Rawātib Matrix</h3>
+              <p class="text-xs text-muted mt-0.5">Compare Resident (17 Farḍ + 12 Rawātib) vs. Traveller Qaṣr (11 Farḍ).</p>
             </div>
             <div class="inline-flex rounded-xl bg-cream p-1 border border-gold/25 text-xs font-semibold">
               <button type="button" id="mode-resident" class="px-3.5 py-1.5 rounded-lg bg-emeraldDeep text-parchment transition">Resident (17 Farḍ)</button>
@@ -481,81 +614,6 @@
               <tbody id="matrix-tbody" class="divide-y divide-gold/20"></tbody>
             </table>
           </div>
-        </div>
-
-        <!-- Grid: Pre-Salah Check & Daily Tracker + Night Calculator -->
-        <div class="grid lg:grid-cols-2 gap-6">
-          <!-- Tool 2: Pre-Salah 30s Check & Daily Tracker -->
-          <div class="bg-white rounded-2xl border border-gold/30 p-5 sm:p-6 shadow-sm space-y-5">
-            <div class="flex items-center justify-between">
-              <div>
-                <h3 class="font-display text-lg font-bold text-emeraldDeep">2. Pre-Salah 30-Second Check</h3>
-                <p class="text-xs text-muted">Chapter 25, Section 33 — Verify all 8 conditions before Takbīr.</p>
-              </div>
-              <button type="button" id="reset-presalah-btn" class="text-xs text-gold hover:underline font-medium">Reset</button>
-            </div>
-            <div id="presalah-grid" class="grid sm:grid-cols-2 gap-2.5 text-sm"></div>
-            <div id="presalah-status" class="p-3 rounded-xl bg-cream/80 text-xs font-semibold text-emeraldDeep text-center"></div>
-
-            <div class="pt-4 border-t border-gold/20 space-y-3">
-              <div class="flex items-center justify-between">
-                <h4 class="font-display text-sm font-bold text-emeraldDeep">Today's Daily Salah Tracker</h4>
-                <button type="button" id="reset-daily-btn" class="text-xs text-gold hover:underline font-medium">New Day</button>
-              </div>
-              <div id="daily-tracker-list" class="space-y-2"></div>
-            </div>
-          </div>
-
-          <!-- Tool 3: Islamic Midnight & Last Third Calculator -->
-          <div class="bg-white rounded-2xl border border-gold/30 p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-5">
-            <div class="space-y-4">
-              <div>
-                <h3 class="font-display text-lg font-bold text-emeraldDeep">3. Islamic Midnight &amp; Last Third Calculator</h3>
-                <p class="text-xs text-muted mt-0.5">Chapters 2 &amp; 17 — Enter your local Sunset (Maghrib) and True Dawn (Fajr) times.</p>
-              </div>
-              <div class="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label for="calc-maghrib" class="block text-xs font-semibold text-emeraldDeep mb-1.5">Sunset (Maghrib Time)</label>
-                  <input type="time" id="calc-maghrib" value="18:00" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/35 bg-parchment text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emeraldDeep/30" />
-                </div>
-                <div>
-                  <label for="calc-fajr" class="block text-xs font-semibold text-emeraldDeep mb-1.5">True Dawn (Fajr Time)</label>
-                  <input type="time" id="calc-fajr" value="05:00" class="w-full px-3.5 py-2.5 rounded-xl border border-gold/35 bg-parchment text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emeraldDeep/30" />
-                </div>
-              </div>
-              <div class="grid sm:grid-cols-3 gap-3 pt-2">
-                <div class="p-4 rounded-xl bg-cream/70 border border-gold/25 text-center">
-                  <div class="text-[11px] uppercase tracking-wider text-muted font-semibold">Total Night</div>
-                  <div id="calc-total-night" class="font-display text-xl font-bold text-emeraldDeep mt-1">11h 00m</div>
-                </div>
-                <div class="p-4 rounded-xl bg-hadithBg border border-gold/35 text-center">
-                  <div class="text-[11px] uppercase tracking-wider text-muted font-semibold">Islamic Midnight</div>
-                  <div id="calc-midnight" class="font-display text-xl font-bold text-emeraldDeep mt-1">11:30 PM</div>
-                  <div class="text-[10px] text-muted mt-0.5">Preferred ʿIsha Limit</div>
-                </div>
-                <div class="p-4 rounded-xl bg-quranBg border border-emeraldDeep/20 text-center">
-                  <div class="text-[11px] uppercase tracking-wider text-muted font-semibold">Last Third Starts</div>
-                  <div id="calc-last-third" class="font-display text-xl font-bold text-emeraldDeep mt-1">1:20 AM</div>
-                  <div class="text-[10px] text-muted mt-0.5">Optimal Tahajjud</div>
-                </div>
-              </div>
-            </div>
-            <div class="p-4 rounded-xl bg-parchment border border-gold/25 text-xs text-muted leading-relaxed">
-              <strong class="text-emeraldDeep">Formula (Ch. 2 &amp; 17):</strong> Islamic Midnight is the exact midpoint between Maghrib and Fajr—not 12:00 AM. The blessed final third begins when one-third of the night remains before Fajr [Sahih al-Bukhari 1145].
-            </div>
-          </div>
-        </div>
-
-        <!-- Tool 4: Interactive Qada Tracker -->
-        <div class="bg-white rounded-2xl border border-gold/30 p-5 sm:p-7 shadow-sm space-y-5">
-          <div class="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <h3 class="font-display text-lg font-bold text-emeraldDeep">4. Interactive Qaḍāʾ (Missed Prayers) Tracker</h3>
-              <p class="text-xs text-muted mt-0.5">Chapters 20 &amp; 25 (Sec. 32) — Protect today's Farḍ first and chip away steadily at any missed backlog.</p>
-            </div>
-            <button type="button" id="reset-qada-btn" class="text-xs text-gold hover:underline font-medium">Reset Counters</button>
-          </div>
-          <div id="qada-grid" class="grid sm:grid-cols-2 lg:grid-cols-5 gap-4"></div>
         </div>
       </div>
     </section>
@@ -746,17 +804,6 @@
       { name: 'ʿIsha', ar: 'الْعِشَاءُ', res: '4 Farḍ', trav: '2 Farḍ (Qaṣr)', rec: 'Loud (R1–2), Quiet (R3–4)', rawatib: '2 After + Witr', win: 'Twilight Ends → Midnight' }
     ];
 
-    const PRESALAH_ITEMS = [
-      '1. Prayer time has entered',
-      '2. Wuḍūʾ / Ghusl is valid',
-      '3. Clothing & ʿAwrah covered',
-      '4. Prayer place is pure',
-      '5. Qiblah direction verified',
-      '6. Mobile phone silenced',
-      '7. Sincere Niyyah in heart',
-      '8. Calm & ready for Takbīr'
-    ];
-
     // ==================== STATE & STORAGE ====================
     const STORAGE_KEY = 'salah_portal_v2_state';
     const DEFAULT_STATE = {
@@ -766,7 +813,6 @@
       layers: { ar: true, tr: true, en: true },
       fontSize: 'md',
       matrixMode: 'resident',
-      presalah: {},
       daily: {
         Fajr: { done: false, onTime: false, jamaah: false },
         Dhuhr: { done: false, onTime: false, jamaah: false },
@@ -775,12 +821,18 @@
         Isha: { done: false, onTime: false, jamaah: false },
         Witr: { done: false, onTime: false, jamaah: false }
       },
-      qada: {
-        Fajr: { rem: 10, done: 0 },
-        Dhuhr: { rem: 10, done: 0 },
-        Asr: { rem: 10, done: 0 },
-        Maghrib: { rem: 10, done: 0 },
-        Isha: { rem: 10, done: 0 }
+      dailyByDate: {},
+      selectedDate: '',
+      location: {
+        label: '',
+        city: '',
+        country: '',
+        lat: null,
+        lng: null,
+        method: '1',
+        school: '1',
+        timings: null,
+        hijri: ''
       },
       demoIdx: 0
     };
@@ -886,11 +938,7 @@
         renderHomeCurriculum();
         updateProgressUI();
       } else if (viewName === 'tools') {
-        renderMatrix();
-        renderPreSalah();
-        renderDailyTracker();
-        renderQadaTracker();
-        calculateNightTimes();
+        initToolsView();
       }
 
       if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1256,6 +1304,255 @@
     }
 
     // ==================== COMPANION TOOLS ====================
+    function getTodayKey() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function shiftDateKey(dateKey, deltaDays) {
+      const parts = (dateKey || getTodayKey()).split('-').map(Number);
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      d.setDate(d.getDate() + deltaDays);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatShortDate(dateKey) {
+      const parts = dateKey.split('-').map(Number);
+      const d = new Date(parts[0], parts[1] - 1, parts[2]);
+      return d.toLocaleDateString(undefined, { day: 'numeric', month: 'short' });
+    }
+
+    function format12Hour(hhmm) {
+      if (!hhmm) return '—';
+      const clean = String(hhmm).split(' ')[0];
+      const [h, m] = clean.split(':').map(Number);
+      if (isNaN(h) || isNaN(m)) return hhmm;
+      const suffix = h >= 12 ? 'PM' : 'AM';
+      const h12 = h % 12 || 12;
+      return `${h12}:${String(m).padStart(2, '0')} ${suffix}`;
+    }
+
+    let nextPrayerTimer = null;
+
+    function initToolsView() {
+      if (!state.selectedDate) state.selectedDate = getTodayKey();
+      const methodEl = document.getElementById('pt-method-select');
+      const schoolEl = document.getElementById('pt-school-select');
+      if (methodEl) methodEl.value = state.location?.method || '1';
+      if (schoolEl) schoolEl.value = state.location?.school || '1';
+
+      renderPrayerTimeCards();
+      renderMatrix();
+      renderDailyTracker();
+      calculateNightTimes();
+
+      // Auto-fetch once on first visit to Tools if no timings saved yet
+      if (!state.location || !state.location.timings) {
+        autoDetectAndFetchPrayerTimes(true);
+      } else {
+        updateNextPrayerCountdown();
+      }
+    }
+
+    function syncNightCalcFromTimings(timings) {
+      if (!timings || !timings.Maghrib || !timings.Fajr) return;
+      const mEl = document.getElementById('calc-maghrib');
+      const fEl = document.getElementById('calc-fajr');
+      const badge = document.getElementById('calc-sync-badge');
+      const cleanTime = t => String(t).split(' ')[0].slice(0, 5);
+      if (mEl) mEl.value = cleanTime(timings.Maghrib);
+      if (fEl) fEl.value = cleanTime(timings.Fajr);
+      if (badge) badge.classList.remove('hidden');
+      calculateNightTimes();
+    }
+
+    function renderPrayerTimeCards() {
+      const grid = document.getElementById('pt-cards-grid');
+      const locLbl = document.getElementById('pt-location-label');
+      const hijriLbl = document.getElementById('pt-hijri-date');
+      if (!grid) return;
+
+      const t = state.location?.timings;
+      if (locLbl) locLbl.textContent = state.location?.label || 'Location not set';
+      if (hijriLbl) hijriLbl.textContent = state.location?.hijri || '';
+
+      const items = [
+        { key: 'Fajr', label: 'Fajr', ar: 'الْفَجْرُ' },
+        { key: 'Sunrise', label: 'Sunrise', ar: 'الشُّرُوقُ' },
+        { key: 'Dhuhr', label: 'Dhuhr', ar: 'الظُّهْرُ' },
+        { key: 'Asr', label: 'ʿAsr', ar: 'الْعَصْرُ' },
+        { key: 'Maghrib', label: 'Maghrib', ar: 'الْمَغْرِبُ' },
+        { key: 'Isha', label: 'ʿIsha', ar: 'الْعِشَاءُ' }
+      ];
+
+      const nextKey = getNextPrayerInfo(t)?.key || '';
+      grid.innerHTML = items.map(it => {
+        const val = t && t[it.key] ? format12Hour(t[it.key]) : '— : —';
+        const isNext = it.key === nextKey;
+        return `
+          <div class="rounded-xl p-3.5 text-center border transition ${isNext ? 'bg-emeraldDeep text-parchment border-gold shadow-md' : 'bg-parchment/75 text-ink border-gold/25'}">
+            <div class="text-[11px] font-bold uppercase tracking-wider ${isNext ? 'text-goldLight' : 'text-muted'}">${it.label}${isNext ? ' • Next' : ''}</div>
+            <div class="arabic-text text-base ${isNext ? 'text-parchment/90' : 'text-emeraldDeep/80'}">${it.ar}</div>
+            <div class="font-display text-lg font-bold mt-0.5 ${isNext ? 'text-parchment' : 'text-emeraldDeep'}">${esc(val)}</div>
+          </div>
+        `;
+      }).join('');
+
+      if (t) syncNightCalcFromTimings(t);
+    }
+
+    function getNextPrayerInfo(timings) {
+      if (!timings) return null;
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      const order = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+      for (const k of order) {
+        const raw = String(timings[k] || '').split(' ')[0];
+        const [h, m] = raw.split(':').map(Number);
+        if (!isNaN(h) && !isNaN(m)) {
+          const pMin = h * 60 + m;
+          if (pMin > nowMin) {
+            return { key: k, diffMin: pMin - nowMin };
+          }
+        }
+      }
+      // After Isha -> next is tomorrow's Fajr
+      const rawFajr = String(timings.Fajr || '').split(' ')[0];
+      const [fh, fm] = rawFajr.split(':').map(Number);
+      if (!isNaN(fh) && !isNaN(fm)) {
+        return { key: 'Fajr', diffMin: (24 * 60 - nowMin) + (fh * 60 + fm) };
+      }
+      return null;
+    }
+
+    function updateNextPrayerCountdown() {
+      const badge = document.getElementById('pt-next-badge');
+      const info = getNextPrayerInfo(state.location?.timings);
+      if (!badge) return;
+      if (!info) {
+        badge.textContent = 'Next: Set location';
+        return;
+      }
+      const h = Math.floor(info.diffMin / 60);
+      const m = info.diffMin % 60;
+      badge.textContent = `Next: ${info.key} in ${h > 0 ? h + 'h ' : ''}${m}m`;
+      clearInterval(nextPrayerTimer);
+      nextPrayerTimer = setInterval(() => {
+        const cur = getNextPrayerInfo(state.location?.timings);
+        if (cur && badge) {
+          const ch = Math.floor(cur.diffMin / 60);
+          const cm = cur.diffMin % 60;
+          badge.textContent = `Next: ${cur.key} in ${ch > 0 ? ch + 'h ' : ''}${cm}m`;
+        }
+      }, 30000);
+    }
+
+    async function fetchPrayerTimesByCoords(lat, lng, labelHint) {
+      const statusEl = document.getElementById('pt-status-msg');
+      const method = state.location?.method || '1';
+      const school = state.location?.school || '1';
+      if (statusEl) statusEl.textContent = 'Fetching live Namaz times for your coordinates...';
+      try {
+        const now = new Date();
+        const dd = String(now.getDate()).padStart(2, '0');
+        const mm = String(now.getMonth() + 1).padStart(2, '0');
+        const yyyy = now.getFullYear();
+        const url = `https://api.aladhan.com/v1/timings/${dd}-${mm}-${yyyy}?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lng)}&method=${method}&school=${school}`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('API error');
+        const json = await res.json();
+        const data = json.data;
+
+        let cityLabel = labelHint || '';
+        if (!cityLabel) {
+          try {
+            const gRes = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${encodeURIComponent(lat)}&longitude=${encodeURIComponent(lng)}&localityLanguage=en`);
+            if (gRes.ok) {
+              const gJson = await gRes.json();
+              const parts = [gJson.city || gJson.locality, gJson.principalSubdivision, gJson.countryName].filter(Boolean);
+              cityLabel = parts.slice(0, 2).join(', ');
+            }
+          } catch (e) {}
+        }
+        if (!cityLabel) cityLabel = data.meta?.timezone ? data.meta.timezone.replace(/_/g, ' ') : `${Number(lat).toFixed(2)}, ${Number(lng).toFixed(2)}`;
+
+        const hDate = data.date?.hijri ? `${data.date.hijri.day} ${data.date.hijri.month.en} ${data.date.hijri.year} AH` : '';
+        state.location = Object.assign({}, state.location, {
+          label: cityLabel,
+          lat,
+          lng,
+          timings: data.timings,
+          hijri: hDate
+        });
+        saveState();
+        renderPrayerTimeCards();
+        updateNextPrayerCountdown();
+        if (statusEl) statusEl.textContent = `Updated for ${cityLabel} • Midnight & Tahajjud calculator auto-synced.`;
+      } catch (err) {
+        if (statusEl) statusEl.textContent = 'Could not reach prayer-time service right now. Enter a city or set Maghrib & Fajr manually below.';
+      }
+    }
+
+    async function fetchPrayerTimesByCity(cityStr) {
+      const statusEl = document.getElementById('pt-status-msg');
+      const parts = cityStr.split(',').map(x => x.trim()).filter(Boolean);
+      const city = parts[0] || '';
+      const country = parts[1] || 'India';
+      if (!city) {
+        showToast('Please enter a city name');
+        return;
+      }
+      const method = state.location?.method || '1';
+      const school = state.location?.school || '1';
+      if (statusEl) statusEl.textContent = `Fetching Namaz times for ${city}, ${country}...`;
+      try {
+        const url = `https://api.aladhan.com/v1/timingsByCity?city=${encodeURIComponent(city)}&country=${encodeURIComponent(country)}&method=${method}&school=${school}`;
+        const res = await fetch(url);
+        if (!res.ok) throw new Error('City lookup failed');
+        const json = await res.json();
+        const data = json.data;
+        const hDate = data.date?.hijri ? `${data.date.hijri.day} ${data.date.hijri.month.en} ${data.date.hijri.year} AH` : '';
+        state.location = Object.assign({}, state.location, {
+          label: `${city}, ${country}`,
+          city,
+          country,
+          lat: data.meta?.latitude || null,
+          lng: data.meta?.longitude || null,
+          timings: data.timings,
+          hijri: hDate
+        });
+        saveState();
+        renderPrayerTimeCards();
+        updateNextPrayerCountdown();
+        if (statusEl) statusEl.textContent = `Updated for ${city}, ${country} • Midnight & Tahajjud calculator auto-synced.`;
+        showToast(`Namaz times loaded for ${city}`);
+      } catch (err) {
+        if (statusEl) statusEl.textContent = 'Could not load timings for that city. Try "City, Country" (e.g. New Delhi, India).';
+      }
+    }
+
+    function autoDetectAndFetchPrayerTimes(silent = false) {
+      const statusEl = document.getElementById('pt-status-msg');
+      if (!navigator.geolocation) {
+        if (statusEl) statusEl.textContent = 'GPS not supported in this browser. Type your city above (e.g. New Delhi, India).';
+        return;
+      }
+      if (statusEl) statusEl.textContent = 'Requesting location permission for local Namaz times...';
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          fetchPrayerTimesByCoords(pos.coords.latitude, pos.coords.longitude, '');
+        },
+        () => {
+          if (statusEl) statusEl.textContent = 'Location access not granted. Type your city above (e.g. New Delhi, India) and tap Set City.';
+          if (!silent) showToast('Enter your city to load Namaz times');
+        },
+        { enableHighAccuracy: false, timeout: 8000, maximumAge: 600000 }
+      );
+    }
+
     function renderMatrix() {
       const tbody = document.getElementById('matrix-tbody');
       const btnRes = document.getElementById('mode-resident');
@@ -1278,55 +1575,90 @@
       `).join('');
     }
 
-    function renderPreSalah() {
-      const grid = document.getElementById('presalah-grid');
-      const status = document.getElementById('presalah-status');
-      if (!grid || !status) return;
+    function getDayRecord(dateKey) {
+      if (!state.dailyByDate) state.dailyByDate = {};
+      if (!state.dailyByDate[dateKey]) {
+        state.dailyByDate[dateKey] = {
+          Fajr: { done: false, onTime: false, jamaah: false },
+          Dhuhr: { done: false, onTime: false, jamaah: false },
+          Asr: { done: false, onTime: false, jamaah: false },
+          Maghrib: { done: false, onTime: false, jamaah: false },
+          Isha: { done: false, onTime: false, jamaah: false },
+          Witr: { done: false, onTime: false, jamaah: false }
+        };
+      }
+      return state.dailyByDate[dateKey];
+    }
 
-      let checkedCount = 0;
-      grid.innerHTML = PRESALAH_ITEMS.map((item, idx) => {
-        const checked = !!state.presalah[idx];
-        if (checked) checkedCount++;
-        return `
-          <label class="flex items-center gap-2.5 p-2.5 rounded-xl border cursor-pointer transition ${checked ? 'bg-quranBg border-emeraldDeep/30 text-emeraldDeep font-medium' : 'bg-parchment/60 border-gold/25 text-ink'}">
-            <input type="checkbox" data-presalah-idx="${idx}" ${checked ? 'checked' : ''} class="accent-emeraldDeep w-4 h-4 shrink-0" />
-            <span class="text-xs">${esc(item)}</span>
-          </label>
-        `;
-      }).join('');
-
-      status.textContent = checkedCount === PRESALAH_ITEMS.length
-        ? 'ALL 8 CLEAR → Raise Hands → Allāhu Akbar → Begin Salah'
-        : `${checkedCount} / 8 Verified — Complete your pre-prayer readiness check`;
-
-      grid.querySelectorAll('[data-presalah-idx]').forEach(chk => {
-        chk.addEventListener('change', () => {
-          const i = chk.getAttribute('data-presalah-idx');
-          state.presalah[i] = chk.checked;
-          saveState();
-          renderPreSalah();
-        });
-      });
+    function countDayFard(dateKey) {
+      const rec = state.dailyByDate?.[dateKey];
+      if (!rec) return 0;
+      return ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'].filter(p => rec[p]?.done).length;
     }
 
     function renderDailyTracker() {
       const list = document.getElementById('daily-tracker-list');
+      const picker = document.getElementById('daily-date-picker');
+      const strip = document.getElementById('daily-week-strip');
+      const badge = document.getElementById('daily-streak-badge');
       if (!list) return;
+
+      const today = getTodayKey();
+      const selDate = state.selectedDate || today;
+      state.selectedDate = selDate;
+      if (picker) picker.value = selDate;
+
+      const rec = getDayRecord(selDate);
+      const fardDone = countDayFard(selDate);
+      if (badge) badge.textContent = `${fardDone} / 5 Farḍ (${selDate === today ? 'Today' : formatShortDate(selDate)})`;
+
+      // Render 7-Day Saved Record Strip ending on today
+      if (strip) {
+        const days = [];
+        for (let i = -6; i <= 0; i++) {
+          const dk = shiftDateKey(today, i);
+          const cnt = countDayFard(dk);
+          const isSel = dk === selDate;
+          const parts = dk.split('-').map(Number);
+          const dObj = new Date(parts[0], parts[1] - 1, parts[2]);
+          const dayName = dObj.toLocaleDateString(undefined, { weekday: 'short' });
+          days.push(`
+            <button type="button" data-pick-date="${dk}" class="p-1.5 rounded-xl border text-center transition ${isSel ? 'bg-emeraldDeep text-parchment border-emeraldDeep shadow-sm' : (cnt === 5 ? 'bg-quranBg text-emeraldDeep border-emeraldDeep/25' : 'bg-parchment/70 text-ink border-gold/25 hover:bg-cream')}">
+              <div class="text-[10px] opacity-80">${dayName}</div>
+              <div class="text-xs font-bold">${cnt}/5</div>
+            </button>
+          `);
+        }
+        strip.innerHTML = days.join('');
+        strip.querySelectorAll('[data-pick-date]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.selectedDate = btn.getAttribute('data-pick-date');
+            saveState();
+            renderDailyTracker();
+          });
+        });
+      }
+
       const prayers = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha', 'Witr'];
+      const t = state.location?.timings;
       list.innerHTML = prayers.map(p => {
-        const d = state.daily[p] || { done: false, onTime: false, jamaah: false };
+        const d = rec[p] || { done: false, onTime: false, jamaah: false };
+        const timeTag = t && t[p] ? format12Hour(t[p]) : '';
         return `
-          <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl border border-gold/20 bg-parchment/60 text-xs">
-            <span class="font-bold text-emeraldDeep w-16">${p}</span>
-            <div class="flex items-center gap-3">
-              <label class="inline-flex items-center gap-1 cursor-pointer">
-                <input type="checkbox" data-daily-p="${p}" data-daily-k="done" ${d.done ? 'checked' : ''} class="accent-emeraldDeep" /> Done
+          <div class="flex flex-wrap items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl border transition ${d.done ? 'bg-quranBg/70 border-emeraldDeep/30' : 'bg-parchment/60 border-gold/20'} text-xs">
+            <div class="flex items-center gap-2 min-w-[105px]">
+              <span class="font-bold text-emeraldDeep">${p}</span>
+              ${timeTag ? `<span class="text-[10px] text-muted">${esc(timeTag)}</span>` : ''}
+            </div>
+            <div class="flex items-center gap-3.5">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer font-medium">
+                <input type="checkbox" data-daily-p="${p}" data-daily-k="done" ${d.done ? 'checked' : ''} class="accent-emeraldDeep w-4 h-4" /> Prayed
               </label>
-              <label class="inline-flex items-center gap-1 cursor-pointer">
-                <input type="checkbox" data-daily-p="${p}" data-daily-k="onTime" ${d.onTime ? 'checked' : ''} class="accent-emeraldDeep" /> On Time
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" data-daily-p="${p}" data-daily-k="onTime" ${d.onTime ? 'checked' : ''} class="accent-emeraldDeep w-4 h-4" /> On Time
               </label>
-              <label class="inline-flex items-center gap-1 cursor-pointer">
-                <input type="checkbox" data-daily-p="${p}" data-daily-k="jamaah" ${d.jamaah ? 'checked' : ''} class="accent-emeraldDeep" /> Jamāʿah
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input type="checkbox" data-daily-p="${p}" data-daily-k="jamaah" ${d.jamaah ? 'checked' : ''} class="accent-emeraldDeep w-4 h-4" /> Jamāʿah
               </label>
             </div>
           </div>
@@ -1337,73 +1669,11 @@
         chk.addEventListener('change', () => {
           const p = chk.getAttribute('data-daily-p');
           const k = chk.getAttribute('data-daily-k');
-          if (!state.daily[p]) state.daily[p] = { done: false, onTime: false, jamaah: false };
-          state.daily[p][k] = chk.checked;
+          const curRec = getDayRecord(state.selectedDate || getTodayKey());
+          curRec[p][k] = chk.checked;
+          if ((k === 'onTime' || k === 'jamaah') && chk.checked) curRec[p].done = true;
           saveState();
-        });
-      });
-    }
-
-    function renderQadaTracker() {
-      const grid = document.getElementById('qada-grid');
-      if (!grid) return;
-      const prayers = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
-
-      grid.innerHTML = prayers.map(p => {
-        const q = state.qada[p] || { rem: 0, done: 0 };
-        const total = Math.max(1, q.rem + q.done);
-        const pct = Math.min(100, Math.round((q.done / total) * 100));
-        return `
-          <div class="rounded-xl border border-gold/30 bg-parchment/60 p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <span class="font-display font-bold text-emeraldDeep">${p}</span>
-              <span class="text-[11px] font-semibold text-gold">${pct}%</span>
-            </div>
-            <div class="w-full h-1.5 bg-cream rounded-full overflow-hidden">
-              <div class="h-full bg-emeraldDeep rounded-full transition-all" style="width: ${pct}%"></div>
-            </div>
-            <div class="flex items-center justify-between text-xs">
-              <span class="text-muted">Remaining:</span>
-              <input type="number" min="0" max="99999" value="${q.rem}" data-qada-input="${p}" class="w-16 px-2 py-1 text-right rounded-lg border border-gold/30 bg-white font-semibold text-emeraldDeep" />
-            </div>
-            <div class="flex items-center justify-between text-xs">
-              <span class="text-muted">Completed:</span>
-              <span class="font-bold text-emeraldMid">${q.done}</span>
-            </div>
-            <div class="flex items-center gap-1.5 pt-1">
-              <button type="button" data-qada-add="${p}" class="flex-1 py-1.5 rounded-lg bg-emeraldDeep text-parchment text-xs font-semibold hover:bg-emeraldMid transition">+1 Made Up</button>
-              <button type="button" data-qada-undo="${p}" class="px-2.5 py-1.5 rounded-lg bg-white border border-gold/30 text-muted text-xs hover:bg-cream transition" title="Undo">-1</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      grid.querySelectorAll('[data-qada-input]').forEach(inp => {
-        inp.addEventListener('change', () => {
-          const p = inp.getAttribute('data-qada-input');
-          state.qada[p].rem = Math.max(0, parseInt(inp.value, 10) || 0);
-          saveState();
-          renderQadaTracker();
-        });
-      });
-      grid.querySelectorAll('[data-qada-add]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const p = btn.getAttribute('data-qada-add');
-          state.qada[p].done += 1;
-          if (state.qada[p].rem > 0) state.qada[p].rem -= 1;
-          saveState();
-          renderQadaTracker();
-        });
-      });
-      grid.querySelectorAll('[data-qada-undo]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const p = btn.getAttribute('data-qada-undo');
-          if (state.qada[p].done > 0) {
-            state.qada[p].done -= 1;
-            state.qada[p].rem += 1;
-            saveState();
-            renderQadaTracker();
-          }
+          renderDailyTracker();
         });
       });
     }
@@ -1525,22 +1795,66 @@
 
       document.getElementById('print-chapter-btn')?.addEventListener('click', () => window.print());
 
-      // Tools Controls
-      document.getElementById('mode-resident')?.addEventListener('click', () => { state.matrixMode = 'resident'; saveState(); renderMatrix(); });
-      document.getElementById('mode-traveller')?.addEventListener('click', () => { state.matrixMode = 'traveller'; saveState(); renderMatrix(); });
-      document.getElementById('reset-presalah-btn')?.addEventListener('click', () => { state.presalah = {}; saveState(); renderPreSalah(); showToast('Checklist reset'); });
-      document.getElementById('reset-daily-btn')?.addEventListener('click', () => {
-        state.daily = JSON.parse(JSON.stringify(DEFAULT_STATE.daily));
+      // Tools Controls — Live Namaz Times & Location
+      document.getElementById('pt-autodetect-btn')?.addEventListener('click', () => autoDetectAndFetchPrayerTimes(false));
+      document.getElementById('pt-city-btn')?.addEventListener('click', () => {
+        const val = document.getElementById('pt-city-input')?.value || '';
+        fetchPrayerTimesByCity(val);
+      });
+      document.getElementById('pt-city-input')?.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          fetchPrayerTimesByCity(e.target.value || '');
+        }
+      });
+      const refreshLocationTimings = () => {
+        if (!state.location) state.location = {};
+        state.location.method = document.getElementById('pt-method-select')?.value || '1';
+        state.location.school = document.getElementById('pt-school-select')?.value || '1';
+        saveState();
+        if (state.location.lat && state.location.lng) {
+          fetchPrayerTimesByCoords(state.location.lat, state.location.lng, state.location.label);
+        } else if (state.location.city) {
+          fetchPrayerTimesByCity(`${state.location.city}, ${state.location.country || 'India'}`);
+        }
+      };
+      document.getElementById('pt-method-select')?.addEventListener('change', refreshLocationTimings);
+      document.getElementById('pt-school-select')?.addEventListener('change', refreshLocationTimings);
+
+      // Date-Wise Daily Salah Controls
+      document.getElementById('daily-date-picker')?.addEventListener('change', e => {
+        if (e.target.value) {
+          state.selectedDate = e.target.value;
+          saveState();
+          renderDailyTracker();
+        }
+      });
+      document.getElementById('daily-prev-day')?.addEventListener('click', () => {
+        state.selectedDate = shiftDateKey(state.selectedDate || getTodayKey(), -1);
         saveState();
         renderDailyTracker();
-        showToast('Daily tracker reset for a new day');
       });
-      document.getElementById('reset-qada-btn')?.addEventListener('click', () => {
-        state.qada = JSON.parse(JSON.stringify(DEFAULT_STATE.qada));
+      document.getElementById('daily-next-day')?.addEventListener('click', () => {
+        state.selectedDate = shiftDateKey(state.selectedDate || getTodayKey(), 1);
         saveState();
-        renderQadaTracker();
-        showToast('Qaḍāʾ counters reset');
+        renderDailyTracker();
       });
+      document.getElementById('daily-today-btn')?.addEventListener('click', () => {
+        state.selectedDate = getTodayKey();
+        saveState();
+        renderDailyTracker();
+      });
+      document.getElementById('reset-daily-btn')?.addEventListener('click', () => {
+        const dk = state.selectedDate || getTodayKey();
+        if (state.dailyByDate) delete state.dailyByDate[dk];
+        saveState();
+        renderDailyTracker();
+        showToast('Cleared record for ' + dk);
+      });
+
+      // Matrix & Night Calc
+      document.getElementById('mode-resident')?.addEventListener('click', () => { state.matrixMode = 'resident'; saveState(); renderMatrix(); });
+      document.getElementById('mode-traveller')?.addEventListener('click', () => { state.matrixMode = 'traveller'; saveState(); renderMatrix(); });
       document.getElementById('calc-maghrib')?.addEventListener('input', calculateNightTimes);
       document.getElementById('calc-fajr')?.addEventListener('input', calculateNightTimes);
 
